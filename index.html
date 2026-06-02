@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบพหุปัญญาล้านนาเชียงใหม่ | Chiang Mai Multiple Intelligences Digital Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-emblem">พญ</div>
+        <div class="brand-text">
+          <h1>คลังกิจกรรมการเรียนรู้ส่งเสริมพหุปัญญาล้านนา</h1>
+          <p>สำนักงานศึกษาธิการจังหวัดเชียงใหม่ • นวัตกรรมการสอนสำหรับชั้นประถมศึกษาปีที่ 4 - 6</p>
+        </div>
+      </div>
+      <div class="header-subtitle-right">
+        <span>คลังความรู้สำหรับครูผู้สอน</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body Layout -->
+  <main>
+    
+    <!-- Sidebar Filters Panel -->
+    <aside class="filters-panel">
+      <h2>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.59l-5.432 5.432a2.25 2.25 0 00-.659 1.59v3.492a2.25 2.25 0 01-1.167 1.977l-1.95 1.116A.75.75 0 0110 18v-3.75a2.25 2.25 0 00-.659-1.59L3.91 7.22a2.25 2.25 0 01-.659-1.59V4.773c0-.54.384-1.006.917-1.096A50.06 50.06 0 0112 3z" />
+        </svg>
+        คัดกรองกิจกรรม
+      </h2>
+
+      <!-- Search Input -->
+      <div class="filter-group">
+        <label class="filter-label" for="searchQuery">ค้นหากิจกรรม</label>
+        <div class="search-wrapper">
+          <input type="text" id="searchQuery" class="search-input" placeholder="พิมพ์ชื่อกิจกรรม ครูผู้แต่ง หรือโรงเรียน...">
+        </div>
+      </div>
+
+      <!-- Grade Filter -->
+      <div class="filter-group">
+        <label class="filter-label">ระดับชั้นเรียน</label>
+        <div class="filter-pills" id="gradeFilters">
+          <button class="filter-pill active" data-grade="ALL">ทั้งหมด</button>
+          <button class="filter-pill" data-grade="ป.4">ป.4</button>
+          <button class="filter-pill" data-grade="ป.5">ป.5</button>
+          <button class="filter-pill" data-grade="ป.6">ป.6</button>
+        </div>
+      </div>
+
+      <!-- Lanna Soft Power Category Filter -->
+      <div class="filter-group">
+        <label class="filter-label">บริบทล้านนา (Soft Power)</label>
+        <div class="filter-pills" id="themeFilters">
+          <button class="filter-pill active" data-theme="ALL">ทั้งหมด</button>
+          <button class="filter-pill" data-theme="อาหาร">อาหาร/เกษตร</button>
+          <button class="filter-pill" data-theme="ศิลปวัฒนธรรม">ศิลปวัฒนธรรม</button>
+          <button class="filter-pill" data-theme="สถานที่">สถานที่/ประวัติ</button>
+          <button class="filter-pill" data-theme="สิ่งแวดล้อม">สิ่งแวดล้อม</button>
+          <button class="filter-pill" data-theme="ภาษา">ภาษาถิ่น</button>
+        </div>
+      </div>
+
+      <!-- Multiple Intelligences Checkboxes -->
+      <div class="filter-group">
+        <label class="filter-label">เน้นมิติพหุปัญญาหลัก</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" value="1">
+            <span>ด้านภาษา (Linguistic)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="2">
+            <span>ด้านตรรกะ/คณิตศาสตร์ (Logical)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="3">
+            <span>ด้านมิติสัมพันธ์ (Visual-Spatial)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="4">
+            <span>ด้านร่างกายและการเคลื่อนไหว</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="5">
+            <span>ด้านดนตรี (Musical)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="6">
+            <span>ด้านมนุษย์สัมพันธ์ (Interpersonal)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="7">
+            <span>ด้านเข้าใจตนเอง (Intrapersonal)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="8">
+            <span>ด้านธรรมชาติวิทยา (Naturalistic)</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border-color); padding-top:1rem; margin-top:1.5rem; font-size:0.8rem; color:var(--text-muted); line-height: 1.4;">
+        ร่วมขับเคลื่อนนวัตกรรมการศึกษากับคุณครูเครือข่ายวิจัยจังหวัดเชียงใหม่
+      </div>
+    </aside>
+
+    <!-- Main Activities Section -->
+    <section class="content-section">
+      <div class="stats-bar">
+        <div>แสดงผลทั้งหมด <strong style="color:var(--primary-terracotta);" id="activityCount">15</strong> กิจกรรมเด่น</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">คลิกเลือกที่การ์ดกิจกรรมเพื่อศึกษาแผนการสอนและไอเดียการประเมิน</div>
+      </div>
+
+      <!-- Activity cards grid -->
+      <div class="activity-grid" id="activityGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Activity Details Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-container">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-wrapper">
+          <h2 id="modalActivityTitle">ชื่อกิจกรรมการเรียนรู้แบบพหุปัญญา</h2>
+          <div class="modal-subtitle" id="modalActivitySubtitle">โดย ครูผู้สร้างและโรงเรียน</div>
+        </div>
+        <button class="modal-close-btn" id="closeModalBtn" title="ปิดหน้าต่าง">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs Navigation Bar -->
+      <div class="modal-nav">
+        <button class="modal-tab-btn active" id="tabBtnOverview">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 11.513 1.282l-.513-.262zm0 0v1.5m0-1.5h1.5m-1.5 0h-1.5m1.5 0v-1.5m-3-1.5H6.75A2.25 2.25 0 004.5 9v10.5A2.25 2.25 0 006.75 21.75h10.5A2.25 2.25 0 0019.5 19.5V9a2.25 2.25 0 00-2.25-2.25H13.5m-3-3V3a2.25 2.25 0 00-2.25-2.25h-4.5A2.25 2.25 0 001.5 3v1.5h9z" />
+          </svg>
+          ข้อมูลเบื้องต้น & สื่อการสอน
+        </button>
+        <button class="modal-tab-btn" id="tabBtnTimeline">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
+          </svg>
+          ขั้นตอนกิจกรรม & พฤติกรรมสังเกต
+        </button>
+        <button class="modal-tab-btn" id="tabBtnCodebreaker">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+          </svg>
+          เกณฑ์ถอดรหัสแววเด่นหลัก (Code Breaker)
+        </button>
+      </div>
+
+      <!-- Modal Body Content -->
+      <div class="modal-body">
+        
+        <!-- Tab 1: Overview Panel -->
+        <div class="tab-pane active" id="overview">
+          <div class="overview-layout">
+            <div class="overview-main">
+              <h3>📖 เรื่องราวและสถานการณ์จำลอง (Storytelling)</h3>
+              <div class="story-box" id="ovStory">
+                ข้อความเรื่องราว...
+              </div>
+              
+              <div class="meta-grid">
+                <div class="meta-item">
+                  <span class="meta-item-label">กลุ่มสาระวิชาหลัก</span>
+                  <div id="ovSubjects">คณิต, วิทย์</div>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-item-label">เวลาที่ใช้</span>
+                  <span class="meta-item-value" id="ovDuration">3 ชั่วโมง</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-item-label">ระดับชั้นเป้าหมาย</span>
+                  <span class="meta-item-value" id="ovGrades">ป.4 - ป.6</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-item-label">ผู้พัฒนาการสอน</span>
+                  <span class="meta-item-value" id="ovDeveloper">ครูชาวเชียงใหม่</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-item-label">โรงเรียนต้นแบบ</span>
+                  <span class="meta-item-value" id="ovSchool">โรงเรียนในเชียงใหม่</span>
+                </div>
+              </div>
+
+              <h3>🌿 บริบทอัตลักษณ์ท้องถิ่นและซอฟต์พาวเวอร์ (Chiang Mai Soft Power)</h3>
+              <div id="ovSoftPower" style="margin-bottom: 1.5rem;">
+                <!-- badges -->
+              </div>
+            </div>
+
+            <!-- Material lists sidebar card -->
+            <div class="overview-sidebar">
+              <div class="overview-sidebar-card">
+                <h3>🎒 สื่อ/อุปกรณ์ที่ครูต้องเตรียม</h3>
+                <ul class="materials-list" id="ovMaterials">
+                  <li>ใบงาน</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Timeline Steps Pane -->
+        <div class="tab-pane" id="timeline">
+          <div class="missions-timeline" id="missionsTimeline">
+            <!-- Timeline steps rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Codebreaker Guidelines Box -->
+        <div class="tab-pane" id="codebreaker">
+          <div class="assessment-container">
+            <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1rem;">
+              <h4 style="color: var(--lanna-indigo); font-weight: 700; margin-bottom: 0.5rem; font-size: 1.05rem;">🔑 คู่มือการถอดรหัสพฤติกรรมผู้เรียน (Lanna Code Breaker Guidelines)</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                แนวทางสำหรับเพื่อนครูในการสังเกต "พฤติกรรมเด่น" ของนักเรียนในชั้นเรียนจากการจัดกิจกรรมนี้ เพื่อประเมินและจำแนกแววเด่นหลัก (Dominant Multiple Intelligences Profile) ของเด็กเป็นรายบุคคล
+              </p>
+            </div>
+            
+            <div class="codebreaker-grid" id="codebreakerGrid">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Drawer -->
+  <div class="toast" id="toast">
+    โหลดข้อมูลเรียบร้อยแล้ว
+  </div>
+
+  <!-- JS Database & Engine -->
+  <script src="activities.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
